@@ -2491,3 +2491,229 @@ html, body {
     rotateX(64deg)
     translate3d(var(--pointer-xp), var(--pointer-yp), 0);
 }
+
+
+/* MOBILE-FIRST RECOMPOSITION — Azka birthday delivery */
+@media (max-width: 760px) {
+  html, body, .gift-experience {
+    min-width: 0 !important;
+    width: 100%;
+    overflow-x: clip;
+  }
+
+  body { font-size: 15px; }
+  .gift-experience { min-width: 0 !important; }
+  .gift-scene {
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: 88px 0 68px;
+    overflow: hidden;
+  }
+  .gift-content {
+    width: calc(100% - 40px);
+    max-width: 520px;
+    padding: 24px 0;
+    margin-inline: auto;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 22px;
+    text-align: left;
+  }
+  .gift-intro { font-size: 10px; letter-spacing: .14em; }
+  .gift-reveal { width: 100%; }
+  .gift-reveal h2,
+  .gift-mind .gift-reveal h2,
+  .gift-builder .gift-reveal h2,
+  .gift-explore .gift-reveal h2 {
+    font-size: clamp(2.35rem, 10vw, 3.45rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+  }
+  .gift-body { width: 100%; font-size: 14px; line-height: 1.75; }
+  .gift-mind .gift-content,
+  .gift-builder .gift-content,
+  .gift-explore .gift-content {
+    display: flex !important;
+    grid-template-columns: none;
+    grid-template-rows: none;
+    gap: 20px;
+  }
+  .gift-mind .gift-intro,
+  .gift-builder .gift-intro,
+  .gift-explore .gift-intro,
+  .gift-mind .gift-reveal,
+  .gift-builder .gift-reveal,
+  .gift-explore .gift-reveal,
+  .gift-mind .gift-items,
+  .gift-builder .gift-items,
+  .gift-explore .gift-items {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .gift-cover {
+    min-height: 100svh;
+    height: 100svh;
+    padding: max(54px, env(safe-area-inset-top)) 22px max(38px, env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  .cover-content {
+    width: 100%;
+    max-width: 520px;
+    transform: none !important;
+    margin: 0 auto;
+    padding-top: 54px;
+  }
+  .cover-status { top: max(20px, env(safe-area-inset-top)); left: 22px; font-size: 8px; }
+  .cover-index, .cover-legend { display: none; }
+  .cover-kicker { font-size: 9px; letter-spacing: .12em; }
+  .cover-name { margin-top: 22px; font-size: 13px; }
+  .cover-content h1 {
+    max-width: 100%;
+    margin: 22px 0 20px;
+    font-size: clamp(3.5rem, 16vw, 5.4rem);
+    line-height: .88;
+    letter-spacing: -.075em;
+  }
+  .cover-content h1 em { font-size: .72em; }
+  .cover-copy { max-width: 290px; font-size: 14px; line-height: 1.65; }
+  .cover-button {
+    min-height: 54px;
+    width: min(100%, 300px);
+    justify-content: space-between;
+    padding: 0 18px;
+    font-size: 9px;
+  }
+  .cover-foot { left: 22px; right: 22px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 8px; }
+  .cover-grid { opacity: .11; }
+  .gift-cover .cover-orbit {
+    width: 112vw;
+    height: 66vw;
+    right: -39vw;
+    top: 28%;
+    transform: translate(0,-50%) rotateX(64deg) rotateZ(-8deg);
+    opacity: .72;
+  }
+  .gift-cover .cover-orbit-inner {
+    width: 82vw;
+    height: 50vw;
+    right: -23vw;
+    top: 28%;
+    left: auto;
+    transform: translate(0,-50%) rotateX(62deg) rotateY(12deg) rotateZ(8deg);
+    opacity: .58;
+  }
+  .gift-cover .cover-orbit-track { animation: orbit-track 13s linear infinite !important; }
+  .gift-cover .cover-orbit-inner-track { animation: orbit-track-reverse 9s linear infinite !important; }
+
+  .mind-map {
+    width: min(100%, 340px);
+    height: 310px;
+    align-self: center;
+    margin: 0;
+  }
+  .mind-map-core { width: 84px; height: 84px; font-size: 12px; }
+  .mind-map-node { min-width: 104px; min-height: 42px; padding: 0 12px; font-size: 8px; }
+  .mind-map-node.m1 { left: 0; top: 10%; }
+  .mind-map-node.m2 { right: 0; top: 10%; }
+  .mind-map-node.m3 { left: 0; bottom: 22%; }
+  .mind-map-node.m4 { right: 0; bottom: 22%; }
+  .mind-map-note { width: 90%; bottom: 0; font-size: 8px; }
+
+  .gift-curiosity .knowledge-orbit-3d {
+    width: 100%;
+    height: 270px;
+    opacity: .72;
+    transform: none;
+    pointer-events: none;
+  }
+  .gift-curiosity .curiosity-core { display: none; }
+  .gift-curiosity .curiosity-orbit {
+    width: 100%;
+    height: auto;
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+  .gift-curiosity .interest-node {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    min-height: 94px;
+    padding: 12px;
+    border-radius: 15px;
+  }
+  .gift-curiosity .interest-node small { max-width: none; font-size: 10px; }
+
+  .build-lab {
+    width: 100%;
+    min-height: 0;
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+  .build-stage { min-height: 130px; padding: 28px 4px 18px; }
+  .build-stage strong { font-size: clamp(2.7rem, 12vw, 4rem); }
+  .build-controls {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+  }
+  .build-controls button { min-height: 52px; white-space: normal; font-size: 9px; }
+  .build-controls button:last-child { grid-column: 1 / -1; }
+
+  .system-map { width: 100%; height: 300px; }
+  .sys-node { min-width: 100px; min-height: 42px; }
+  .system-node-note { width: 90%; bottom: 8px; font-size: 8px; }
+
+  .idea-sequence {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .idea-sequence span {
+    min-width: 0;
+    min-height: 48px;
+    flex: 1 1 42%;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+  .idea-sequence span:nth-of-type(2),
+  .idea-sequence span:nth-of-type(4) { transform: none; }
+  .thinking-traits {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .thinking-traits div { min-height: 112px; padding: 16px 13px; }
+  .thinking-traits strong { font-size: 9px; }
+  .thinking-traits span { font-size: 11px; }
+
+  .gift-noticed .noticed-lines { width: 100%; }
+  .gift-noticed .noticed-lines p { font-size: 14px; line-height: 1.7; }
+  .gift-future .future-words { font-size: clamp(2.6rem, 11vw, 4rem); }
+  .gift-future .future-list { gap: 12px; flex-wrap: wrap; }
+  .gift-final .final-message { width: 100%; padding: 26px 0 12px; }
+  .gift-final .final-message h2 { font-size: clamp(3rem, 14vw, 4.6rem); line-height: .92; }
+  .gift-final .final-message .gift-body { width: 100%; }
+  .story-progress { inset: max(8px, env(safe-area-inset-top)) 16px auto; }
+  .site-footer { flex-wrap: wrap; font-size: 8px; line-height: 1.6; }
+}
+
+@media (max-width: 390px) {
+  .cover-content h1 { font-size: clamp(3.15rem, 15vw, 4rem); }
+  .gift-content { width: calc(100% - 32px); }
+  .thinking-traits { grid-template-columns: 1fr; }
+  .mind-map { transform: scale(.94); transform-origin: center top; margin-bottom: -18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-cover .cover-orbit-track,
+  .gift-cover .cover-orbit-inner-track { animation: none !important; }
+}
