@@ -104,13 +104,23 @@ function useCinematic(sectionRef: RefObject<HTMLElement | null>) {
         defaults: { ease: "power3.out" },
         scrollTrigger: {
           trigger: section,
-          start: "top top",
-          end: "+=2500",
-          scrub: 0.75,
-          pin: true,
-          anticipatePin: 1,
-          fastScrollEnd: true,
-          preventOverlaps: "azka-story",
+          ...(window.matchMedia("(max-width: 760px)").matches
+            ? {
+                start: "top 82%",
+                end: "bottom 30%",
+                toggleActions: "play none none none",
+                pin: false,
+                scrub: false,
+              }
+            : {
+                start: "top top",
+                end: "+=2500",
+                scrub: 0.75,
+                pin: true,
+                anticipatePin: 1,
+                fastScrollEnd: true,
+                preventOverlaps: "azka-story",
+              }),
           invalidateOnRefresh: true,
         },
       });
