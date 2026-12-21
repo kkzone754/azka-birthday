@@ -104,13 +104,23 @@ function useCinematic(sectionRef: RefObject<HTMLElement | null>) {
         defaults: { ease: "power3.out" },
         scrollTrigger: {
           trigger: section,
-          start: "top top",
-          end: "+=2500",
-          scrub: 0.75,
-          pin: true,
-          anticipatePin: 1,
-          fastScrollEnd: true,
-          preventOverlaps: "azka-story",
+          ...(window.matchMedia("(max-width: 760px)").matches
+            ? {
+                start: "top 82%",
+                end: "bottom 30%",
+                toggleActions: "play none none none",
+                pin: false,
+                scrub: false,
+              }
+            : {
+                start: "top top",
+                end: "+=2500",
+                scrub: 0.75,
+                pin: true,
+                anticipatePin: 1,
+                fastScrollEnd: true,
+                preventOverlaps: "azka-story",
+              }),
           invalidateOnRefresh: true,
         },
       });
@@ -137,7 +147,7 @@ function Opening() {
   useCinematic(ref);
 
   return (
-    <section ref={ref} className="gift-scene gift-opening">
+    <section id="opening" ref={ref} className="gift-scene gift-opening">
       <div className="gift-noise" aria-hidden="true" />
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-ring gift-ring-a" aria-hidden="true" />
@@ -168,7 +178,7 @@ function Mind() {
   useCinematic(ref);
   const [activeMind, setActiveMind] = useState(0);
   return (
-    <section ref={ref} className="gift-scene gift-mind">
+    <section id="mind" ref={ref} className="gift-scene gift-mind">
       <div className="scene-accent accent-orb accent-orb-a" aria-hidden="true" />
       <div className="scene-accent accent-orb accent-orb-b" aria-hidden="true" />
       <div className="scene-accent mind-pulse" aria-hidden="true" />
@@ -193,6 +203,7 @@ function Mind() {
               type="button"
               onClick={() => setActiveMind(index)}
               aria-label={label + ": " + note}
+              aria-pressed={activeMind === index}
             >
               {label}
             </button>
@@ -213,7 +224,7 @@ function Curiosity() {
   useCinematic(ref);
   const [active, setActive] = useState(0);
   return (
-    <section ref={ref} className="gift-scene gift-curiosity">
+    <section id="curiosity" ref={ref} className="gift-scene gift-curiosity">
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-ring gift-ring-a" aria-hidden="true" />
       <div className="gift-ring gift-ring-b" aria-hidden="true" />
@@ -233,6 +244,7 @@ function Curiosity() {
               type="button"
               onClick={() => setActive(index)}
               aria-label={`${label}: ${note}`}
+              aria-pressed={active === index}
             >
               <span className="interest-glyph" aria-hidden="true">{glyph}</span>
               <strong>{label}</strong>
@@ -257,7 +269,7 @@ function Builder() {
     ["05", "IMPROVE", "make it a little better"],
   ];
   return (
-    <section ref={ref} className="gift-scene gift-builder">
+    <section id="builder" ref={ref} className="gift-scene gift-builder">
       <div className="builder-cursor" aria-hidden="true" />
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-content">
@@ -275,7 +287,7 @@ function Builder() {
           </div>
           <div className="build-controls">
             {steps.map(([number, label], index) => (
-              <button key={number} type="button" className={step === index ? "is-active" : ""} onClick={() => setStep(index)}>
+              <button key={number} type="button" className={step === index ? "is-active" : ""} onClick={() => setStep(index)} aria-pressed={step === index}>
                 <span>{number}</span>{label}
               </button>
             ))}
@@ -299,7 +311,7 @@ function Explore() {
   useCinematic(ref);
   const [activeNode, setActiveNode] = useState(0);
   return (
-    <section ref={ref} className="gift-scene gift-explore">
+    <section id="explore" ref={ref} className="gift-scene gift-explore">
       <div className="explore-sweep" aria-hidden="true" />
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-grid" aria-hidden="true" />
@@ -319,6 +331,7 @@ function Explore() {
               type="button"
               onClick={() => setActiveNode(index)}
               aria-label={label + ": " + note}
+              aria-pressed={activeNode === index}
             >
               {label}
             </button>
@@ -339,7 +352,7 @@ function Ideas() {
   const ref = useRef<HTMLElement | null>(null);
   useCinematic(ref);
   return (
-    <section ref={ref} className="gift-scene gift-ideas">
+    <section id="ideas" ref={ref} className="gift-scene gift-ideas">
       <div className="ideas-sparks" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-content">
@@ -367,7 +380,7 @@ function Thinking() {
     ["SHARP", "pattern → connection → understanding"],
   ];
   return (
-    <section ref={ref} className="gift-scene gift-thinking">
+    <section id="thinking" ref={ref} className="gift-scene gift-thinking">
       <div className="thinking-ripple" aria-hidden="true" />
       <div className="gift-content">
         <p className="gift-intro gift-kicker">06 / THE WAY YOU THINK</p>
@@ -392,7 +405,7 @@ function Noticed() {
   const ref = useRef<HTMLElement | null>(null);
   useCinematic(ref);
   return (
-    <section ref={ref} className="gift-scene gift-noticed">
+    <section id="noticed" ref={ref} className="gift-scene gift-noticed">
       <div className="gift-content">
         <p className="gift-intro gift-kicker">07 / A LITTLE SOMETHING I NOTICED</p>
         <div className="gift-reveal noticed-copy">
@@ -414,7 +427,7 @@ function Future() {
   const ref = useRef<HTMLElement | null>(null);
   useCinematic(ref);
   return (
-    <section ref={ref} className="gift-scene gift-future">
+    <section id="future" ref={ref} className="gift-scene gift-future">
       <div className="future-constellation" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-ring gift-ring-a" aria-hidden="true" />
@@ -450,7 +463,27 @@ function FinalReveal() {
 
       gsap.set([words, message], { autoAlpha: 0, y: 40 });
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: section, start: "top top", end: "+=1900", scrub: 0.8, pin: true, anticipatePin: 1, fastScrollEnd: true, preventOverlaps: "azka-story", invalidateOnRefresh: true },
+        scrollTrigger: {
+          trigger: section,
+          ...(window.matchMedia("(max-width: 760px)").matches
+            ? {
+                start: "top 82%",
+                end: "bottom 30%",
+                toggleActions: "play none none none",
+                pin: false,
+                scrub: false,
+              }
+            : {
+                start: "top top",
+                end: "+=1900",
+                scrub: 0.8,
+                pin: true,
+                anticipatePin: 1,
+                fastScrollEnd: true,
+                preventOverlaps: "azka-story",
+              }),
+          invalidateOnRefresh: true,
+        },
       });
       tl.to(words, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.18, ease: "power4.out" })
         .to(words, { autoAlpha: 0, y: -45, duration: 0.7, stagger: 0.05 })
@@ -461,7 +494,7 @@ function FinalReveal() {
   }, []);
 
   return (
-    <section ref={ref} className="gift-scene gift-final">
+    <section id="birthday-message" ref={ref} className="gift-scene gift-final">
       <div className="gift-glow final-glow" aria-hidden="true" />
       <div className="final-word-wrap">
         <p className="final-word">ONE LAST THING.</p>
@@ -567,7 +600,7 @@ function CoverScreen({ onOpen }: { onOpen: () => void }) {
         </button>
       </div>
 
-      <p className="cover-foot">CLICK TO BEGIN · BEST EXPERIENCED SLOWLY</p>
+      <p className="cover-foot">CLICK TO BEGIN · BEST EXPERIENCED SLOWLY <a className="cover-site-map" href="/site-map">SITE MAP</a></p>
     </main>
   );
 }
@@ -605,10 +638,17 @@ function BirthdayExperience() {
 
   useLayoutEffect(() => {
     if (!started) return;
-    const id = window.requestAnimationFrame(() => {
+    const frame = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh(true);
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        document.getElementById(decodeURIComponent(hash))?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+      }
     });
-    return () => window.cancelAnimationFrame(id);
+    return () => window.cancelAnimationFrame(frame);
   }, [started]);
 
   if (!started) return <CoverScreen onOpen={() => setStarted(true)} />;
