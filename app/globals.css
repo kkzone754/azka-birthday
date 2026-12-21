@@ -1,6 +1,6 @@
-@import "tailwindcss";
-
 :root {
+  --font-geist-sans: Inter, "SF Pro Display", "Segoe UI Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
   --ink: #07080b;
   --ink-soft: #0c0e13;
   --panel: rgba(17, 20, 28, 0.68);
@@ -12,7 +12,11 @@
   --violet: #a789ff;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+}
 
 html {
   scroll-behavior: smooth;
@@ -34,6 +38,7 @@ button { color: inherit; }
 .experience-shell {
   position: relative;
   min-height: 100vh;
+  overflow: hidden;
   overflow: clip;
   background:
     radial-gradient(circle at 72% 10%, rgba(108, 140, 255, .13), transparent 26rem),
@@ -2884,4 +2889,83 @@ html, body {
 }
 .gift-curiosity .interest-node small {
   color: rgba(220, 235, 244, .72);
+}
+
+
+/* Accessible HTML sitemap */
+.html-sitemap {
+  min-height: 100svh;
+  padding: clamp(28px, 7vw, 84px) 22px;
+  color: #edf4fa;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(108,140,255,.12), transparent 28rem),
+    #07080b;
+}
+.html-sitemap-inner {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+.html-sitemap a {
+  color: #9beaff;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.html-sitemap a:hover,
+.html-sitemap a:focus-visible { text-decoration: underline; }
+.html-sitemap .sitemap-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+.html-sitemap h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+.html-sitemap .sitemap-intro {
+  max-width: 560px;
+  color: #a3adba;
+  line-height: 1.7;
+}
+.html-sitemap ol {
+  display: grid;
+  gap: 10px;
+  margin-top: 34px;
+  padding: 0;
+  list-style: none;
+  counter-reset: sitemap;
+}
+.html-sitemap li {
+  counter-increment: sitemap;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+.html-sitemap li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 16px;
+  color: #eaf3fb;
+}
+.html-sitemap li a::before {
+  content: counter(sitemap, decimal-leading-zero);
+  color: #7be7ff;
+  font: 10px var(--font-geist-mono), monospace;
+}
+.html-sitemap .sitemap-note {
+  margin-top: 26px;
+  color: #778394;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.cover-site-map {
+  margin-left: 14px;
+  color: rgba(207,229,241,.7);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: .12em;
 }
