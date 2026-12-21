@@ -2717,3 +2717,94 @@ html, body {
   .gift-cover .cover-orbit-track,
   .gift-cover .cover-orbit-inner-track { animation: none !important; }
 }
+
+
+/* FINAL MOBILE LAYOUT GUARD — neutralize desktop orbital positioning */
+@media (max-width: 760px) {
+  .gift-curiosity {
+    isolation: isolate;
+  }
+  .gift-curiosity .knowledge-orbit-3d {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: min(88vw, 360px);
+    height: min(88vw, 360px);
+    transform: translate(-50%, -50%) !important;
+    opacity: .2;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .gift-curiosity .curiosity-core {
+    display: none !important;
+  }
+  .gift-curiosity .gift-content {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 32px, 520px);
+  }
+  .gift-curiosity .curiosity-orbit {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+  }
+  .gift-curiosity .curiosity-orbit > .interest-node,
+  .gift-curiosity .curiosity-orbit > .interest-node:nth-child(n) {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 94px;
+    padding: 13px 10px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .gift-curiosity .curiosity-orbit > .interest-node strong {
+    display: block !important;
+    color: rgba(235, 247, 255, .92);
+    font-size: 9px;
+    line-height: 1.35;
+  }
+  .gift-curiosity .curiosity-orbit > .interest-node small {
+    display: block !important;
+    max-width: none !important;
+    color: rgba(220, 235, 244, .68);
+    font-size: 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .gift-curiosity .curiosity-orbit > .interest-node:nth-child(6) {
+    border-radius: 15px !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: 0 14px 45px rgba(0,0,0,.22);
+  }
+}
+@media (max-width: 390px) {
+  .gift-curiosity .curiosity-orbit { gap: 8px; }
+  .gift-curiosity .curiosity-orbit > .interest-node,
+  .gift-curiosity .curiosity-orbit > .interest-node:nth-child(n) {
+    min-height: 88px;
+    padding: 11px 8px;
+  }
+}
