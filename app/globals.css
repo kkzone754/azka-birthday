@@ -2600,6 +2600,7 @@ html, body {
   .cover-foot { left: 22px; right: 22px; bottom: max(18px, env(safe-area-inset-bottom)); font-size: 8px; }
   .cover-grid { opacity: .11; }
   .gift-cover .cover-orbit {
+    left: auto;
     width: 112vw;
     height: 66vw;
     right: -39vw;
