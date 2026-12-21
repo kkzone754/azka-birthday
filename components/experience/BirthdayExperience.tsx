@@ -460,7 +460,27 @@ function FinalReveal() {
 
       gsap.set([words, message], { autoAlpha: 0, y: 40 });
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: section, start: "top top", end: "+=1900", scrub: 0.8, pin: true, anticipatePin: 1, fastScrollEnd: true, preventOverlaps: "azka-story", invalidateOnRefresh: true },
+        scrollTrigger: {
+          trigger: section,
+          ...(window.matchMedia("(max-width: 760px)").matches
+            ? {
+                start: "top 82%",
+                end: "bottom 30%",
+                toggleActions: "play none none none",
+                pin: false,
+                scrub: false,
+              }
+            : {
+                start: "top top",
+                end: "+=1900",
+                scrub: 0.8,
+                pin: true,
+                anticipatePin: 1,
+                fastScrollEnd: true,
+                preventOverlaps: "azka-story",
+              }),
+          invalidateOnRefresh: true,
+        },
       });
       tl.to(words, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.18, ease: "power4.out" })
         .to(words, { autoAlpha: 0, y: -45, duration: 0.7, stagger: 0.05 })
