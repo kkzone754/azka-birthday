@@ -461,9 +461,21 @@ button { color: inherit; }
 
 
 /* V2 experience layer */
-button:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
+}
+
+button[aria-pressed="true"] {
+  border-color: rgba(123, 231, 255, .48);
+}
+
+@media (hover: none) {
+  .primary-action:hover,
+  .idea-card:hover {
+    transform: none;
+  }
 }
 
 .hero-v2 {
@@ -865,7 +877,6 @@ button:focus-visible {
   --gift-accent-soft: rgba(139, 215, 255, .12);
   position: relative;
   overflow-x: hidden;
-  overflow-x: clip;
   background: var(--gift-bg);
   color: var(--gift-ink);
 }
