@@ -39,7 +39,6 @@ button { color: inherit; }
   position: relative;
   min-height: 100vh;
   overflow: hidden;
-  overflow: clip;
   background:
     radial-gradient(circle at 72% 10%, rgba(108, 140, 255, .13), transparent 26rem),
     radial-gradient(circle at 15% 38%, rgba(123, 231, 255, .06), transparent 24rem),
