@@ -203,6 +203,7 @@ function Mind() {
               type="button"
               onClick={() => setActiveMind(index)}
               aria-label={label + ": " + note}
+              aria-pressed={activeMind === index}
             >
               {label}
             </button>
@@ -243,6 +244,7 @@ function Curiosity() {
               type="button"
               onClick={() => setActive(index)}
               aria-label={`${label}: ${note}`}
+              aria-pressed={active === index}
             >
               <span className="interest-glyph" aria-hidden="true">{glyph}</span>
               <strong>{label}</strong>
@@ -285,7 +287,7 @@ function Builder() {
           </div>
           <div className="build-controls">
             {steps.map(([number, label], index) => (
-              <button key={number} type="button" className={step === index ? "is-active" : ""} onClick={() => setStep(index)}>
+              <button key={number} type="button" className={step === index ? "is-active" : ""} onClick={() => setStep(index)} aria-pressed={step === index}>
                 <span>{number}</span>{label}
               </button>
             ))}
@@ -329,6 +331,7 @@ function Explore() {
               type="button"
               onClick={() => setActiveNode(index)}
               aria-label={label + ": " + note}
+              aria-pressed={activeNode === index}
             >
               {label}
             </button>
