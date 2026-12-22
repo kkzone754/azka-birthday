@@ -17,9 +17,9 @@ const preloadKnowledgeOrbit = () => {
 gsap.registerPlugin(ScrollTrigger);
 
 const interests = [
-  { label: "AI", glyph: "AI", note: "what machines can learn" },
+  { label: "AI", glyph: "✦", note: "what machines can learn" },
   { label: "CODE", glyph: "</>", note: "ideas made real" },
-  { label: "SCIENCE", glyph: "∿", note: "asking why" },
+  { label: "SCIENCE", glyph: "wave", note: "asking why" },
   { label: "CYBER", glyph: "⌘", note: "understanding systems" },
   { label: "TECH", glyph: "◇", note: "what can be built" },
   { label: "BUSINESS", glyph: "↗", note: "ideas with a purpose" },
@@ -28,7 +28,7 @@ const interests = [
 function useDesktopPointer(rootRef: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let frame = 0;
     const move = (event: PointerEvent) => {
@@ -62,6 +62,7 @@ function useCinematic(sectionRef: RefObject<HTMLElement | null>) {
     if (!section) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(section);
       const intro = q(".gift-intro");
@@ -70,7 +71,7 @@ function useCinematic(sectionRef: RefObject<HTMLElement | null>) {
       const glow = q(".gift-glow");
       const rings = q(".gift-ring");
 
-      if (reduceMotion) {
+      if (reduceMotion || isMobile) {
         gsap.set([intro, reveal, items, glow, rings], {
           autoAlpha: 1,
           clearProps: "transform,filter",
@@ -137,7 +138,7 @@ function Opening() {
   useCinematic(ref);
 
   return (
-    <section ref={ref} className="gift-scene gift-opening">
+    <section id="opening" ref={ref} className="gift-scene gift-opening">
       <div className="gift-noise" aria-hidden="true" />
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-ring gift-ring-a" aria-hidden="true" />
@@ -168,7 +169,7 @@ function Mind() {
   useCinematic(ref);
   const [activeMind, setActiveMind] = useState(0);
   return (
-    <section ref={ref} className="gift-scene gift-mind">
+    <section id="mind" ref={ref} className="gift-scene gift-mind">
       <div className="scene-accent accent-orb accent-orb-a" aria-hidden="true" />
       <div className="scene-accent accent-orb accent-orb-b" aria-hidden="true" />
       <div className="scene-accent mind-pulse" aria-hidden="true" />
@@ -193,6 +194,7 @@ function Mind() {
               type="button"
               onClick={() => setActiveMind(index)}
               aria-label={label + ": " + note}
+              aria-pressed={activeNode === index}
             >
               {label}
             </button>
@@ -213,7 +215,7 @@ function Curiosity() {
   useCinematic(ref);
   const [active, setActive] = useState(0);
   return (
-    <section ref={ref} className="gift-scene gift-curiosity">
+    <section id="curiosity" ref={ref} className="gift-scene gift-curiosity">
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-ring gift-ring-a" aria-hidden="true" />
       <div className="gift-ring gift-ring-b" aria-hidden="true" />
@@ -233,8 +235,9 @@ function Curiosity() {
               type="button"
               onClick={() => setActive(index)}
               aria-label={`${label}: ${note}`}
+              aria-pressed={active === index}
             >
-              <span className="interest-glyph" aria-hidden="true">{glyph}</span>
+              <span className="interest-glyph" aria-hidden="true">{glyph === "wave" ? <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 12c3.3-7 6.7 7 10 0s6.7 7 10 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg> : glyph}</span>
               <strong>{label}</strong>
               <small>{note}</small>
             </button>
@@ -257,7 +260,7 @@ function Builder() {
     ["05", "IMPROVE", "make it a little better"],
   ];
   return (
-    <section ref={ref} className="gift-scene gift-builder">
+    <section id="builder" ref={ref} className="gift-scene gift-builder">
       <div className="builder-cursor" aria-hidden="true" />
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-content">
@@ -275,7 +278,7 @@ function Builder() {
           </div>
           <div className="build-controls">
             {steps.map(([number, label], index) => (
-              <button key={number} type="button" className={step === index ? "is-active" : ""} onClick={() => setStep(index)}>
+              <button key={number} type="button" className={step === index ? "is-active" : ""} onClick={() => setStep(index)} aria-label={`${number} ${label}: ${steps[index][2]}`} aria-pressed={step === index}>
                 <span>{number}</span>{label}
               </button>
             ))}
@@ -299,7 +302,7 @@ function Explore() {
   useCinematic(ref);
   const [activeNode, setActiveNode] = useState(0);
   return (
-    <section ref={ref} className="gift-scene gift-explore">
+    <section id="explore" ref={ref} className="gift-scene gift-explore">
       <div className="explore-sweep" aria-hidden="true" />
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-grid" aria-hidden="true" />
@@ -339,7 +342,7 @@ function Ideas() {
   const ref = useRef<HTMLElement | null>(null);
   useCinematic(ref);
   return (
-    <section ref={ref} className="gift-scene gift-ideas">
+    <section id="ideas" ref={ref} className="gift-scene gift-ideas">
       <div className="ideas-sparks" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-content">
@@ -367,7 +370,7 @@ function Thinking() {
     ["SHARP", "pattern → connection → understanding"],
   ];
   return (
-    <section ref={ref} className="gift-scene gift-thinking">
+    <section id="thinking" ref={ref} className="gift-scene gift-thinking">
       <div className="thinking-ripple" aria-hidden="true" />
       <div className="gift-content">
         <p className="gift-intro gift-kicker">06 / THE WAY YOU THINK</p>
@@ -392,11 +395,11 @@ function Noticed() {
   const ref = useRef<HTMLElement | null>(null);
   useCinematic(ref);
   return (
-    <section ref={ref} className="gift-scene gift-noticed">
+    <section id="noticed" ref={ref} className="gift-scene gift-noticed">
       <div className="gift-content">
         <p className="gift-intro gift-kicker">07 / A LITTLE SOMETHING I NOTICED</p>
         <div className="gift-reveal noticed-copy">
-          <p className="gift-overline">JUST SOMETHING I&apos;VE NOTICED</p>
+          <p className="gift-overline">A PATTERN WORTH NOTICING</p>
           <h2>You get curious about things<br /><span>other people might ignore.</span></h2>
           <div className="noticed-lines">
             <p>You learn quickly.</p>
@@ -414,7 +417,7 @@ function Future() {
   const ref = useRef<HTMLElement | null>(null);
   useCinematic(ref);
   return (
-    <section ref={ref} className="gift-scene gift-future">
+    <section id="future" ref={ref} className="gift-scene gift-future">
       <div className="future-constellation" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
       <div className="gift-glow" aria-hidden="true" />
       <div className="gift-ring gift-ring-a" aria-hidden="true" />
@@ -437,12 +440,13 @@ function FinalReveal() {
     const section = ref.current;
     if (!section) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(section);
       const words = q(".final-word");
       const message = q(".final-message");
 
-      if (reduceMotion) {
+      if (reduceMotion || isMobile) {
         gsap.set(words, { autoAlpha: 0 });
         gsap.set(message, { autoAlpha: 1, clearProps: "transform" });
         return;
@@ -461,7 +465,7 @@ function FinalReveal() {
   }, []);
 
   return (
-    <section ref={ref} className="gift-scene gift-final">
+    <section id="birthday-message" ref={ref} className="gift-scene gift-final">
       <div className="gift-glow final-glow" aria-hidden="true" />
       <div className="final-word-wrap">
         <p className="final-word">ONE LAST THING.</p>
@@ -471,8 +475,9 @@ function FinalReveal() {
       <div className="final-message">
         <p className="gift-overline">FOR AZKA</p>
         <h2>Happy Birthday,<br /><span>Azka.</span></h2>
-        <p className="gift-body">Tumhara sharp thinking, tumhari curiosity, aur jis tarah tum cheezon ko samajhne ki koshish karti ho — that is genuinely something special.</p>
+        <p className="gift-body">Tumhari sharp thinking, tumhari curiosity, aur jis tarah tum cheezon ko samajhne ki koshish karti ho — that is genuinely something special.</p>
         <p className="gift-body roman">Keep learning. Keep exploring. Keep building. Aur sab se important — questions poochti rehna.</p>
+        <button className="replay-button" type="button" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "smooth" })}>↺ REPLAY EXPERIENCE</button>
       </div>
     </section>
   );
@@ -496,7 +501,7 @@ function CoverScreen({ onOpen }: { onOpen: () => void }) {
     if (leaving) return;
     setLeaving(true);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 760px)").matches) {
       onOpen();
       return;
     }
@@ -607,6 +612,9 @@ function BirthdayExperience() {
     if (!started) return;
     const id = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh(true);
+      if (window.matchMedia("(max-width: 760px)").matches) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
     });
     return () => window.cancelAnimationFrame(id);
   }, [started]);
