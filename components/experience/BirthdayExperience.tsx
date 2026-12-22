@@ -354,7 +354,7 @@ function Ideas() {
           <p className="gift-body">We&apos;ve talked about technology, business, ideas, and what could actually be built.</p>
         </div>
         <div className="gift-items idea-sequence">
-          <span><b>01</b> ASK</span><i>→</i><span><b>02</b> EXPLORE</span><i>→</i><span><b>03</b> BUILD</span><i>→</i><span><b>04</b> IMPROVE</span>
+          <span><b>01</b> IDEA</span><i>→</i><span><b>02</b> EXPLORE</span><i>→</i><span><b>03</b> BUILD</span><i>→</i><span><b>04</b> TEST</span><i>→</i><span><b>05</b> IMPROVE</span>
         </div>
       </div>
     </section>
