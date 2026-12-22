@@ -194,7 +194,7 @@ function Mind() {
               type="button"
               onClick={() => setActiveMind(index)}
               aria-label={label + ": " + note}
-              aria-pressed={activeNode === index}
+              aria-pressed={activeMind === index}
             >
               {label}
             </button>
@@ -322,6 +322,7 @@ function Explore() {
               type="button"
               onClick={() => setActiveNode(index)}
               aria-label={label + ": " + note}
+              aria-pressed={activeNode === index}
             >
               {label}
             </button>
