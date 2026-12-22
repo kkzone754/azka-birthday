@@ -2812,15 +2812,15 @@ body { overflow-x: clip; }
     max-width: 620px;
     margin: auto;
     padding: 120px 0 90px;
-    text-align: left;
+    text-align: center;
   }
-  .final-message .gift-overline { text-align: left; }
+  .final-message .gift-overline { text-align: center; }
   .final-message h2 {
     font-size: clamp(3rem, 13vw, 4.6rem);
     line-height: .98;
-    text-align: left;
+    text-align: center;
   }
-  .final-message .gift-body { max-width: 100%; }
+  .final-message .gift-body { max-width: 100%; text-align: center !important; }
   .replay-button { width: 100%; }
   .site-footer { flex-wrap: wrap; font-size: 9px; }
 }
